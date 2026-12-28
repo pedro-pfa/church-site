@@ -338,3 +338,21 @@ body {
   color: var(--texto-secundario);
   margin-top: 0.4rem;
 }
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+#cabecalho-site,
+.carrossel-biblico {
+  flex-shrink: 0;
+}
+
+main.conteudo {
+  flex: 1;
+}
+
+#rodape-site {
+  margin-top: auto;
+}

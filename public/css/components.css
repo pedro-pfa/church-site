@@ -1,0 +1,392 @@
+/* =========================================================
+   Componentes Reutilizáveis
+   ========================================================= */
+
+/* --- Carrossel Bíblico --- */
+.carrossel-biblico {
+  background: linear-gradient(135deg, var(--verde-escuro), var(--verde-primario));
+  color: var(--branco);
+  padding: 3rem 1.5rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  border-bottom: 4px solid var(--dourado);
+}
+
+.carrossel-biblico__container {
+  max-width: 800px;
+  margin: 0 auto;
+  min-height: 130px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.carrossel-biblico__texto {
+  font-family: var(--fonte-titulo);
+  font-size: clamp(1.2rem, 3vw, 1.65rem);
+  font-style: italic;
+  line-height: 1.45;
+  margin-bottom: 0.75rem;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+
+.carrossel-biblico__texto.visivel {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.carrossel-biblico__referencia {
+  font-size: 0.95rem;
+  color: var(--dourado);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  opacity: 0;
+  transition: opacity 0.45s ease 0.15s;
+}
+
+.carrossel-biblico__referencia.visivel {
+  opacity: 1;
+}
+
+/* --- Botões --- */
+.botao-primario {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.85rem 1.4rem;
+  background-color: var(--vermelho);
+  color: var(--branco);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.98rem;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: var(--transicao);
+  box-shadow: 0 4px 12px rgba(181, 5, 33, 0.18);
+}
+
+.botao-primario:hover {
+  background-color: var(--vermelho-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(181, 5, 33, 0.28);
+}
+
+.botao-primario--verde {
+  background-color: var(--verde-primario);
+  box-shadow: 0 4px 12px rgba(15, 90, 58, 0.18);
+}
+
+.botao-primario--verde:hover {
+  background-color: var(--verde-escuro);
+  box-shadow: 0 6px 16px rgba(15, 90, 58, 0.28);
+}
+
+/* --- Cartões --- */
+.cartao {
+  background: var(--branco);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-borda);
+  padding: 1.5rem;
+  box-shadow: var(--sombra-suave);
+  transition: var(--transicao);
+}
+
+.cartao:hover {
+  box-shadow: var(--sombra-card);
+  transform: translateY(-2px);
+}
+
+/* --- Hero / Acesso Rápido --- */
+.hero {
+  background: var(--branco);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-borda);
+  padding: 2rem;
+  box-shadow: var(--sombra-suave);
+  margin-top: 1.5rem;
+}
+
+.hero__grid {
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+}
+
+.hero__acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.hero__qr-card {
+  text-align: center;
+  background: var(--fundo);
+}
+
+.hero__qr-titulo {
+  font-family: var(--fonte-titulo);
+  font-weight: 700;
+  color: var(--verde-escuro);
+  margin-bottom: 1rem;
+}
+
+.hero__qr-grid {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.hero__qr-img {
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+  background: var(--branco);
+  padding: 4px;
+}
+
+.hero__qr-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--texto-secundario);
+  margin-top: 0.4rem;
+}
+
+/* --- Secções --- */
+.secao-titulo {
+  font-family: var(--fonte-titulo);
+  font-size: 1.45rem;
+  color: var(--verde-escuro);
+  margin-bottom: 0.4rem;
+  border-bottom: 2px solid var(--verde-claro);
+  padding-bottom: 0.4rem;
+}
+
+.secao-subtitulo {
+  color: var(--texto-secundario);
+  margin-bottom: 1.25rem;
+}
+
+/* --- Feed (Testemunhos / Oração) --- */
+.badge {
+  display: inline-block;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.badge--testemunho {
+  background: var(--verde-claro);
+  color: var(--verde-escuro);
+}
+
+.badge--oracao {
+  background: #FEF3C7;
+  color: #92400E;
+}
+
+.feed-post {
+  background: var(--branco);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-borda);
+  padding: 1.25rem;
+  margin-bottom: 1rem;
+  box-shadow: var(--sombra-suave);
+  animation: fadeIn 0.35s ease-out;
+}
+
+.feed-post__topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.feed-post__autor {
+  font-weight: 700;
+  color: var(--verde-escuro);
+}
+
+.feed-post__data {
+  font-size: 0.82rem;
+  color: var(--texto-secundario);
+}
+
+.feed-post__texto {
+  color: var(--texto-principal);
+  white-space: pre-wrap;
+}
+
+/* --- Formulários --- */
+.campo {
+  margin-bottom: 1rem;
+}
+
+.campo__label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+  color: var(--texto-principal);
+}
+
+.campo__input,
+.campo__select,
+.campo__textarea {
+  width: 100%;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+  font-family: var(--fonte-corpo);
+  font-size: 1rem;
+  color: var(--texto-principal);
+  background: var(--branco);
+  transition: var(--transicao);
+}
+
+.campo__input:focus,
+.campo__select:focus,
+.campo__textarea:focus {
+  outline: none;
+  border-color: var(--verde-primario);
+  box-shadow: 0 0 0 3px rgba(15, 90, 58, 0.12);
+}
+
+/* --- Responsivo --- */
+@media (min-width: 768px) {
+  .hero__grid {
+    grid-template-columns: 1.2fr 0.8fr;
+  }
+}
+
+/* --- Boas-vindas --- */
+.boas-vindas {
+  text-align: center;
+  padding: 1.5rem 1rem 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.boas-vindas__titulo {
+  font-family: var(--fonte-titulo);
+  font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+  color: var(--verde-escuro);
+  margin-bottom: 0.4rem;
+}
+
+.boas-vindas__texto {
+  color: var(--texto-secundario);
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+/* --- Destaque (Pregação Atual) --- */
+.destaque {
+  background: linear-gradient(135deg, var(--verde-escuro), var(--verde-primario));
+  color: var(--branco);
+  border-radius: var(--raio-borda);
+  padding: 2rem;
+  margin-bottom: 2rem;
+  border-left: 6px solid var(--dourado);
+  box-shadow: var(--sombra-card);
+}
+
+.destaque__etiqueta {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--dourado);
+  margin-bottom: 0.5rem;
+}
+
+.destaque__titulo {
+  font-family: var(--fonte-titulo);
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  margin-bottom: 0.75rem;
+}
+
+.destaque__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.85);
+  margin-bottom: 1.25rem;
+}
+
+.destaque__acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+/* --- Atalhos (cartões clicáveis) --- */
+.atalhos {
+  margin-bottom: 2rem;
+}
+
+.cartao--atalho {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+
+.cartao__icone {
+  font-size: 1.75rem;
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.cartao__titulo {
+  font-family: var(--fonte-titulo);
+  font-size: 1.1rem;
+  color: var(--verde-escuro);
+  margin-bottom: 0.35rem;
+}
+
+.cartao__descricao {
+  font-size: 0.92rem;
+  color: var(--texto-secundario);
+}
+
+/* --- QR Fixos --- */
+.qr-fixos {
+  text-align: center;
+}
+
+/* --- Ícones SVG --- */
+.icone {
+  width: 1.25rem;
+  height: 1.25rem;
+  display: inline-block;
+  vertical-align: -0.2em;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.cartao__icone {
+  width: 2rem;
+  height: 2rem;
+  display: block;
+  margin-bottom: 0.6rem;
+  color: var(--verde-primario);
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}

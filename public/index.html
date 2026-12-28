@@ -10,7 +10,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
   <!-- CSS -->
-  <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/components.css" />
 </head>
 <body>
 
@@ -25,40 +26,75 @@
     </div>
   </section>
 
-  <main class="conteudo">
-    <!-- Pregação Atual / Acesso Rápido -->
-    <section class="hero">
-      <div class="hero__grid">
-        <div class="hero__texto">
-          <h2 class="secao-titulo">Acesso Rápido</h2>
-          <p class="secao-subtitulo">Baixe o material do culto atual diretamente para o seu telemóvel ou computador.</p>
+     <main class="conteudo">
+    <!-- Faixa de boas-vindas -->
+    <section class="boas-vindas">
+      <h2 class="boas-vindas__titulo">Bem-vindo à Terceira Igreja Batista de Luanda</h2>
+      <p class="boas-vindas__texto">
+        Central de Materiais de Pregação — aceda ao boletim, aos slides e aos testemunhos da comunidade.
+      </p>
+    </section>
 
-          <div class="hero__acoes">
-            <a href="bulletins.html" class="botao-primario">
-              📄 Boletim do Culto Atual
-            </a>
-            <a href="slides.html" class="botao-primario" style="background-color: var(--verde-primario);">
-              🖥️ Slides da Pregação
-            </a>
-          </div>
-        </div>
+    <!-- Pregação Atual -->
+    <section class="destaque">
+      <span class="destaque__etiqueta">Culto de Domingo</span>
+      <h2 class="destaque__titulo">A Fé que Sustenta</h2>
+      <p class="destaque__meta">
+        <span>Pregador: <strong>Pr. João Manuel F. Chitende</strong></span>
+        <span>Data: <strong>21 de Dezembro de 2026</strong></span>
+      </p>
+      <div class="destaque__acoes">
+        <a href="bulletins.html" class="botao-primario">
+          <svg class="icone" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+            <line x1="12" y1="18" x2="12" y2="12"/>
+            <line x1="9" y1="15" x2="15" y2="15"/>
+          </svg>
+          Abrir Boletim
+        </a>
+        <a href="slides.html" class="botao-primario botao-primario--verde">
+          <svg class="icone" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="2" y="3" width="20" height="14" rx="2"/>
+            <line x1="8" y1="21" x2="16" y2="21"/>
+            <line x1="12" y1="17" x2="12" y2="21"/>
+          </svg>
+          Ver Slides
+        </a>
+      </div>
+    </section>
 
-        <!-- QR Codes Fixos -->
-        <div class="hero__qr">
-          <div class="cartao hero__qr-card">
-            <p class="hero__qr-titulo">Escaneie durante o culto</p>
-            <div class="hero__qr-grid">
-              <div>
-                <img src="imagens/qr-boletim.png" alt="QR Code para o Boletim" class="hero__qr-img" width="140" height="140" />
-                <p class="hero__qr-label">Boletim</p>
-              </div>
-              <div>
-                <img src="imagens/qr-slides.png" alt="QR Code para os Slides" class="hero__qr-img" width="140" height="140" />
-                <p class="hero__qr-label">Slides</p>
-              </div>
-            </div>
-          </div>
-        </div>
+    <!-- Atalhos em cartões -->
+    <section class="atalhos">
+      <h3 class="secao-titulo">Acesso Rápido</h3>
+      <p class="secao-subtitulo">Escolha o que precisa de consultar ou descarregar.</p>
+      <div class="grade-cartoes">
+        <a href="bulletins.html" class="cartao cartao--atalho">
+          <svg class="cartao__icone" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+            <line x1="16" y1="13" x2="8" y2="13"/>
+            <line x1="16" y1="17" x2="8" y2="17"/>
+          </svg>
+          <h4 class="cartao__titulo">Boletins</h4>
+          <p class="cartao__descricao">Boletim do culto atual e arquivo das semanas anteriores.</p>
+        </a>
+        <a href="slides.html" class="cartao cartao--atalho">
+          <svg class="cartao__icone" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="2" y="3" width="20" height="14" rx="2"/>
+            <line x1="8" y1="21" x2="16" y2="21"/>
+            <line x1="12" y1="17" x2="12" y2="21"/>
+          </svg>
+          <h4 class="cartao__titulo">Slides da Pregação</h4>
+          <p class="cartao__descricao">Materiais de apoio dos pregadores em PDF e PowerPoint.</p>
+        </a>
+        <a href="testemunhos.html" class="cartao cartao--atalho">
+          <svg class="cartao__icone" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+          </svg>
+          <h4 class="cartao__titulo">Testemunhos & Oração</h4>
+          <p class="cartao__descricao">Partilhe um testemunho ou envie um pedido de oração à comunidade.</p>
+        </a>
       </div>
     </section>
   </main>
