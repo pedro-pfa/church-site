@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TIBL — Central de Materiais de Pregação</title>
+  <meta name="description" content="Terceira Igreja Batista de Luanda — Central de Materiais de Pregação" />
+  <!-- Google Fonts (Merriweather para títulos) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Cabeçalho injetado por layout.js -->
+  <div id="cabecalho-site"></div>
+
+  <!-- Carrossel Bíblico -->
+  <section class="carrossel-biblico" aria-label="Versículos bíblicos">
+    <div class="carrossel-biblico__container">
+      <p id="versiculo-texto" class="carrossel-biblico__texto visivel"></p>
+      <p id="versiculo-ref" class="carrossel-biblico__referencia visivel"></p>
+    </div>
+  </section>
+
+  <main class="conteudo">
+    <!-- Pregação Atual / Acesso Rápido -->
+    <section class="hero">
+      <div class="hero__grid">
+        <div class="hero__texto">
+          <h2 class="secao-titulo">Acesso Rápido</h2>
+          <p class="secao-subtitulo">Baixe o material do culto atual diretamente para o seu telemóvel ou computador.</p>
+
+          <div class="hero__acoes">
+            <a href="bulletins.html" class="botao-primario">
+              📄 Boletim do Culto Atual
+            </a>
+            <a href="slides.html" class="botao-primario" style="background-color: var(--verde-primario);">
+              🖥️ Slides da Pregação
+            </a>
+          </div>
+        </div>
+
+        <!-- QR Codes Fixos -->
+        <div class="hero__qr">
+          <div class="cartao hero__qr-card">
+            <p class="hero__qr-titulo">Escaneie durante o culto</p>
+            <div class="hero__qr-grid">
+              <div>
+                <img src="imagens/qr-boletim.png" alt="QR Code para o Boletim" class="hero__qr-img" width="140" height="140" />
+                <p class="hero__qr-label">Boletim</p>
+              </div>
+              <div>
+                <img src="imagens/qr-slides.png" alt="QR Code para os Slides" class="hero__qr-img" width="140" height="140" />
+                <p class="hero__qr-label">Slides</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Rodapé injetado por layout.js -->
+  <div id="rodape-site"></div>
+
+  <!-- JS -->
+  <script src="js/layout.js"></script>
+  <script src="js/carrossel.js"></script>
+</body>
+</html>

@@ -1,0 +1,340 @@
+/* =========================================================
+   TIBL — Central de Materiais de Pregação
+   Sistema de Design Profissional (Editorial / Institucional)
+   ========================================================= */
+
+/* 1. Reset e Variáveis */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  /* Paleta baseada no site oficial (tibl.ao) */
+  --verde-primario: #0F5A3A;
+  --verde-escuro: #0A3F29;
+  --verde-claro: #E8F3EE;
+  --vermelho: #B50521; /* Mais sóbrio que o #E1062B para uso institucional */
+  --vermelho-hover: #8E041A;
+  --dourado: #C5A059;
+  
+  /* Neutros */
+  --fundo: #F9FAFB;
+  --branco: #FFFFFF;
+  --texto-principal: #1E293B;
+  --texto-secundario: #475569;
+  --borda: #E2E8F0;
+  
+  /* Tipografia */
+  --fonte-titulo: 'Merriweather', Georgia, serif;
+  --fonte-corpo: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  
+  /* Sombras e Transições */
+  --sombra-suave: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+  --sombra-card: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -2px rgba(0, 0, 0, 0.04);
+  --transicao: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  
+  /* Layout */
+  --max-largura: 1120px;
+  --raio-borda: 12px;
+}
+
+body {
+  font-family: var(--fonte-corpo);
+  background-color: var(--fundo);
+  color: var(--texto-principal);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 2. Cabeçalho Institucional */
+.cabecalho {
+  background-color: var(--verde-primario);
+  color: var(--branco);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: var(--sombra-suave);
+  border-bottom: 3px solid var(--dourado);
+}
+
+.cabecalho__conteudo {
+  max-width: var(--max-largura);
+  margin: 0 auto;
+  padding: 1rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.cabecalho__marca {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  text-decoration: none;
+  color: inherit;
+}
+
+.cabecalho__logo {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--branco);
+  padding: 4px;
+  object-fit: contain;
+}
+
+.cabecalho__titulo {
+  font-family: var(--fonte-titulo);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.cabecalho__subtitulo {
+  font-size: 0.85rem;
+  color: rgba(255,255,255,0.8);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* 3. Navegação Principal */
+.navegacao {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.navegacao__link {
+  color: rgba(255,255,255,0.9);
+  text-decoration: none;
+  padding: 0.5rem 0.85rem;
+  border-radius: 8px;
+  font-weight: 500;
+  font-size: 0.95rem;
+  transition: var(--transicao);
+}
+
+.navegacao__link:hover, .navegacao__link.ativo {
+  background-color: rgba(255,255,255,0.15);
+  color: var(--branco);
+}
+
+/* 4. Carrossel de Versículos (Hero) */
+.carrossel-biblico {
+  background: linear-gradient(135deg, var(--verde-escuro), var(--verde-primario));
+  color: var(--branco);
+  padding: 3rem 1.5rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  border-bottom: 4px solid var(--dourado);
+}
+
+.carrossel-biblico__container {
+  max-width: 800px;
+  margin: 0 auto;
+  min-height: 120px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.carrossel-biblico__texto {
+  font-family: var(--fonte-titulo);
+  font-size: clamp(1.25rem, 3vw, 1.75rem);
+  font-style: italic;
+  line-height: 1.4;
+  margin-bottom: 1rem;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.carrossel-biblico__texto.visivel {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.carrossel-biblico__referencia {
+  font-size: 0.95rem;
+  color: var(--dourado);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  opacity: 0;
+  transition: opacity 0.6s ease 0.2s;
+}
+
+.carrossel-biblico__referencia.visivel {
+  opacity: 1;
+}
+
+/* 5. Layout Principal e Componentes */
+.conteudo {
+  max-width: var(--max-largura);
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+  animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.secao-titulo {
+  font-family: var(--fonte-titulo);
+  font-size: 1.5rem;
+  color: var(--verde-escuro);
+  margin-bottom: 0.5rem;
+  border-bottom: 2px solid var(--verde-claro);
+  padding-bottom: 0.5rem;
+}
+
+.secao-subtitulo {
+  color: var(--texto-secundario);
+  margin-bottom: 1.5rem;
+}
+
+/* 6. Cartões e Botões */
+.grade-cartoes {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+}
+
+.cartao {
+  background: var(--branco);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-borda);
+  padding: 1.5rem;
+  box-shadow: var(--sombra-suave);
+  transition: var(--transicao);
+}
+
+.cartao:hover {
+  box-shadow: var(--sombra-card);
+  transform: translateY(-2px);
+}
+
+.botao-primario {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.25rem;
+  background-color: var(--vermelho);
+  color: var(--branco);
+  text-decoration: none;
+  font-weight: 600;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: var(--transicao);
+  box-shadow: 0 4px 12px rgba(181, 5, 33, 0.2);
+}
+
+.botao-primario:hover {
+  background-color: var(--vermelho-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(181, 5, 33, 0.3);
+}
+
+/* 7. Responsividade */
+@media (max-width: 768px) {
+  .cabecalho__conteudo {
+    flex-direction: column;
+    text-align: center;
+  }
+  .navegacao {
+    justify-content: center;
+  }
+}
+
+/* 8. Rodapé Institucional */
+.rodape {
+  background-color: var(--verde-escuro);
+  color: rgba(255, 255, 255, 0.85);
+  padding: 2rem 1.5rem;
+  margin-top: 3rem;
+  border-top: 3px solid var(--dourado);
+  text-align: center;
+}
+
+.rodape__conteudo {
+  max-width: var(--max-largura);
+  margin: 0 auto;
+}
+
+.rodape__texto {
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.rodape__subtexto {
+  font-family: var(--fonte-titulo);
+  font-style: italic;
+  font-size: 0.95rem;
+  color: var(--dourado);
+}
+
+/* 9. Hero e Acesso Rápido */
+.hero {
+  background: var(--branco);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-borda);
+  padding: 2rem;
+  box-shadow: var(--sombra-suave);
+  margin-top: 1.5rem;
+}
+
+.hero__grid {
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+}
+
+@media (min-width: 768px) {
+  .hero__grid {
+    grid-template-columns: 1.2fr 0.8fr;
+  }
+}
+
+.hero__acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.hero__qr-card {
+  text-align: center;
+  background: var(--fundo);
+}
+
+.hero__qr-titulo {
+  font-family: var(--fonte-titulo);
+  font-weight: 700;
+  color: var(--verde-escuro);
+  margin-bottom: 1rem;
+}
+
+.hero__qr-grid {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.hero__qr-img {
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+  background: var(--branco);
+  padding: 4px;
+}
+
+.hero__qr-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--texto-secundario);
+  margin-top: 0.4rem;
+}
