@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Boletins — TIBL</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/components.css" />
+</head>
+<body>
+  <div id="cabecalho-site"></div>
+
+  <main class="conteudo">
+    <h2 class="secao-titulo">Boletins do Culto</h2>
+    <p class="secao-subtitulo">Descarregue o boletim desta semana ou consulte os anteriores.</p>
+
+    <!-- Boletim Atual -->
+    <section id="boletim-atual" class="destaque">
+      <p class="secao-subtitulo">A carregar boletim atual...</p>
+    </section>
+
+    <!-- Arquivo -->
+    <section class="atalhos">
+      <h3 class="secao-titulo">Arquivo</h3>
+      <p class="secao-subtitulo">Boletins das semanas anteriores.</p>
+      <div id="boletins-arquivo" class="grade-cartoes"></div>
+    </section>
+  </main>
+
+  <div id="rodape-site"></div>
+
+  <  <script src="js/layout.js"></script>
+  <script type="module" src="js/boletins.js"></script>
+</body>
+</html>

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin — TIBL</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <style>
+    .admin-container { max-width: 680px; margin: 2rem auto; }
+    .admin-card { background: #fff; border: 1px solid var(--borda); border-radius: 12px; padding: 2rem; box-shadow: var(--sombra-suave); }
+    .admin-titulo { font-family: var(--fonte-titulo); color: var(--verde-escuro); margin-bottom: 1.5rem; }
+    .admin-status { padding: 0.75rem 1rem; border-radius: 8px; margin-bottom: 1rem; font-weight: 600; }
+    .admin-status--erro { background: #FEE2E2; color: #991B1B; }
+    .admin-status--ok { background: var(--verde-claro); color: var(--verde-escuro); }
+    .admin-oculto { display: none; }
+    .admin-botao-secundario { background: var(--fundo); color: var(--texto-principal); border: 1px solid var(--borda); padding: 0.75rem 1.25rem; border-radius: 8px; font-weight: 600; cursor: pointer; }
+    .admin-ajuda { font-size: 0.85rem; color: var(--texto-secundario); margin-top: 0.35rem; }
+  </style>
+</head>
+<body>
+
+  <div id="cabecalho-site"></div>
+
+  <main class="conteudo">
+    <div class="admin-container">
+
+      <!-- Login -->
+      <section id="ecra-login" class="admin-card">
+        <h2 class="admin-titulo">Painel de Administração</h2>
+        <p class="secao-subtitulo">Acesso restrito à equipa técnica.</p>
+        <div id="login-status" class="admin-status admin-status--erro admin-oculto"></div>
+
+        <form id="form-login">
+          <div class="campo">
+            <label class="campo__label" for="email">Email</label>
+            <input class="campo__input" type="email" id="email" required autocomplete="username" />
+          </div>
+          <div class="campo">
+            <label class="campo__label" for="password">Palavra-passe</label>
+            <input class="campo__input" type="password" id="password" required autocomplete="current-password" />
+          </div>
+          <button type="submit" class="botao-primario">Entrar</button>
+        </form>
+      </section>
+
+      <!-- Admin -->
+      <section id="ecra-admin" class="admin-card admin-oculto">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem;">
+          <h2 class="admin-titulo" style="margin:0;">Gestão de Materiais</h2>
+          <button id="btn-logout" class="admin-botao-secundario">Sair</button>
+        </div>
+
+        <div id="admin-status" class="admin-status admin-status--ok admin-oculto"></div>
+
+        <!-- Boletim -->
+        <h3 style="margin-bottom:1rem; color:var(--verde-escuro);">Boletim Atual</h3>
+        <form id="form-boletim">
+          <div class="campo">
+            <label class="campo__label" for="boletim-titulo">Título</label>
+            <input class="campo__input" type="text" id="boletim-titulo" required placeholder="Ex: Boletim do Culto — 28 de Dezembro de 2026" />
+          </div>
+          <div class="campo">
+            <label class="campo__label" for="boletim-data">Data</label>
+            <input class="campo__input" type="date" id="boletim-data" required />
+          </div>
+          <div class="campo">
+            <label class="campo__label" for="boletim-link">Link do Google Drive (PDF)</label>
+            <input class="campo__input" type="url" id="boletim-link" required placeholder="https://drive.google.com/file/d/.../view" />
+            <p class="admin-ajuda">Cole o link de partilha do PDF no Google Drive.</p>
+          </div>
+          <button type="submit" class="botao-primario">Publicar Boletim</button>
+        </form>
+
+        <hr style="margin:2rem 0; border:none; border-top:1px solid var(--borda);" />
+
+        <!-- Slides -->
+        <h3 style="margin-bottom:1rem; color:var(--verde-escuro);">Slides Atuais</h3>
+        <form id="form-slides">
+          <div class="campo">
+            <label class="campo__label" for="slides-titulo">Título</label>
+            <input class="campo__input" type="text" id="slides-titulo" required placeholder="Ex: Os Planos de Deus — 28 de Dezembro de 2026" />
+          </div>
+          <div class="campo">
+            <label class="campo__label" for="slides-data">Data</label>
+            <input class="campo__input" type="date" id="slides-data" required />
+          </div>
+          <div class="campo">
+            <label class="campo__label" for="slides-link-pdf">Link do PDF (Google Drive)</label>
+            <input class="campo__input" type="url" id="slides-link-pdf" required placeholder="https://drive.google.com/file/d/.../view" />
+          </div>
+          <div class="campo">
+            <label class="campo__label" for="slides-link-pptx">Link do PowerPoint (opcional)</label>
+            <input class="campo__input" type="url" id="slides-link-pptx" placeholder="https://drive.google.com/file/d/.../view" />
+          </div>
+          <button type="submit" class="botao-primario">Publicar Slides</button>
+        </form>
+      </section>
+
+    </div>
+  </main>
+
+  <div id="rodape-site"></div>
+
+  <script src="js/layout.js"></script>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged }
+      from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { getFirestore, doc, setDoc }
+      from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCDMqq4TV2SR71hg7Re6V227qnRZkTcNsw",
+      authDomain: "tibl-feed.firebaseapp.com",
+      projectId: "tibl-feed",
+      storageBucket: "tibl-feed.firebasestorage.app",
+      messagingSenderId: "48534716200",
+      appId: "1:48534716200:web:3f5e0d98feda70781d5a1d"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    const ecraLogin = document.getElementById("ecra-login");
+    const ecraAdmin = document.getElementById("ecra-admin");
+    const loginStatus = document.getElementById("login-status");
+    const adminStatus = document.getElementById("admin-status");
+
+    // Extrai o ID do ficheiro de um link do Google Drive
+    function extrairDriveId(link) {
+      const match = link.match(/\/d\/([a-zA-Z0-9_-]+)/);
+      if (!match) throw new Error("Link do Google Drive inválido.");
+      return match[1];
+    }
+
+    function mostrarErro(el, msg) {
+      el.textContent = msg;
+      el.classList.remove("admin-oculto");
+    }
+
+    function mostrarOk(el, msg) {
+      el.textContent = msg;
+      el.classList.remove("admin-oculto");
+      setTimeout(() => el.classList.add("admin-oculto"), 5000);
+    }
+
+    document.getElementById("form-login").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      try {
+        await signInWithEmailAndPassword(auth, document.getElementById("email").value, document.getElementById("password").value);
+      } catch {
+        mostrarErro(loginStatus, "Credenciais inválidas.");
+      }
+    });
+
+    document.getElementById("btn-logout").addEventListener("click", () => signOut(auth));
+
+    onAuthStateChanged(auth, (user) => {
+      ecraLogin.classList.toggle("admin-oculto", !!user);
+      ecraAdmin.classList.toggle("admin-oculto", !user);
+    });
+
+    document.getElementById("form-boletim").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      try {
+        const driveId = extrairDriveId(document.getElementById("boletim-link").value.trim());
+        await setDoc(doc(db, "materiais", "boletim_atual"), {
+          titulo: document.getElementById("boletim-titulo").value,
+          data: document.getElementById("boletim-data").value,
+          driveId,
+          atualizadoEm: new Date().toISOString()
+        });
+        mostrarOk(adminStatus, "Boletim publicado com sucesso!");
+        e.target.reset();
+      } catch (err) {
+        mostrarErro(adminStatus, err.message);
+      }
+    });
+
+    document.getElementById("form-slides").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      try {
+        const driveIdPdf = extrairDriveId(document.getElementById("slides-link-pdf").value.trim());
+        const linkPptx = document.getElementById("slides-link-pptx").value.trim();
+        const driveIdPptx = linkPptx ? extrairDriveId(linkPptx) : null;
+
+        await setDoc(doc(db, "materiais", "slides_atual"), {
+          titulo: document.getElementById("slides-titulo").value,
+          data: document.getElementById("slides-data").value,
+          driveIdPdf,
+          driveIdPptx,
+          atualizadoEm: new Date().toISOString()
+        });
+        mostrarOk(adminStatus, "Slides publicados com sucesso!");
+        e.target.reset();
+      } catch (err) {
+        mostrarErro(adminStatus, err.message);
+      }
+    });
+  </script>
+</body>
+</html>

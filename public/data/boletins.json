@@ -1,0 +1,19 @@
+{
+  "atual": {
+    "data": "2026-12-28",
+    "titulo": "Boletim do Culto — 28 de Dezembro de 2026",
+    "driveId": "1NhuuUVOENMgv013sUFVrBWw5hAIIFQYh"
+  },
+  "arquivo": [
+    {
+      "data": "2026-12-21",
+      "titulo": "Boletim do Culto — 21 de Dezembro de 2026",
+      "driveId": "COLE_AQUI_O_ID_DO_ANTERIOR"
+    },
+    {
+      "data": "2026-12-14",
+      "titulo": "Boletim do Culto — 14 de Dezembro de 2026",
+      "driveId": "COLE_AQUI_O_ID_DO_ANTERIOR_2"
+    }
+  ]
+}
