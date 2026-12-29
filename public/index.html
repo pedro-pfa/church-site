@@ -35,36 +35,24 @@
       </p>
     </section>
 
-    <!-- Pregação Atual -->
-    <section class="destaque">
-      <span class="destaque__etiqueta">Culto de Domingo</span>
-      <h2 class="destaque__titulo">A Fé que Sustenta</h2>
-      <p class="destaque__meta">
-        <span>Pregador: <strong>Pr. João Manuel F. Chitende</strong></span>
-        <span>Data: <strong>21 de Dezembro de 2026</strong></span>
-      </p>
-      <div class="destaque__acoes">
-        <a href="bulletins.html" class="botao-primario">
-          <svg class="icone" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-            <polyline points="14 2 14 8 20 8"/>
-            <line x1="12" y1="18" x2="12" y2="12"/>
-            <line x1="9" y1="15" x2="15" y2="15"/>
-          </svg>
-          Abrir Boletim
-        </a>
-        <a href="slides.html" class="botao-primario botao-primario--verde">
-          <svg class="icone" viewBox="0 0 24 24" aria-hidden="true">
-            <rect x="2" y="3" width="20" height="14" rx="2"/>
-            <line x1="8" y1="21" x2="16" y2="21"/>
-            <line x1="12" y1="17" x2="12" y2="21"/>
-          </svg>
-          Ver Slides
-        </a>
+    <!-- Destaques Atuais (Boletim + Slides) -->
+    <section class="destaques-atuais">
+      <h3 class="secao-titulo">Culto Atual</h3>
+      <div class="destaques-grid">
+        <!-- Boletim Atual -->
+        <div id="destaque-boletim" class="destaque">
+          <p class="secao-subtitulo">A carregar boletim atual...</p>
+        </div>
+
+        <!-- Slides Atuais -->
+        <div id="destaque-slides" class="destaque destaque--verde">
+          <p class="secao-subtitulo">A carregar slides atuais...</p>
+        </div>
       </div>
     </section>
 
     <!-- Atalhos em cartões -->
+        <!-- Atalhos em cartões -->
     <section class="atalhos">
       <h3 class="secao-titulo">Acesso Rápido</h3>
       <p class="secao-subtitulo">Escolha o que precisa de consultar ou descarregar.</p>
@@ -78,6 +66,7 @@
           </svg>
           <h4 class="cartao__titulo">Boletins</h4>
           <p class="cartao__descricao">Boletim do culto atual e arquivo das semanas anteriores.</p>
+          <span class="cartao__link">Ver boletins →</span>
         </a>
         <a href="slides.html" class="cartao cartao--atalho">
           <svg class="cartao__icone" viewBox="0 0 24 24" aria-hidden="true">
@@ -87,6 +76,7 @@
           </svg>
           <h4 class="cartao__titulo">Slides da Pregação</h4>
           <p class="cartao__descricao">Materiais de apoio dos pregadores em PDF e PowerPoint.</p>
+          <span class="cartao__link">Ver slides →</span>
         </a>
         <a href="testemunhos.html" class="cartao cartao--atalho">
           <svg class="cartao__icone" viewBox="0 0 24 24" aria-hidden="true">
@@ -94,6 +84,17 @@
           </svg>
           <h4 class="cartao__titulo">Testemunhos & Oração</h4>
           <p class="cartao__descricao">Partilhe um testemunho ou envie um pedido de oração à comunidade.</p>
+          <span class="cartao__link">Ver feed →</span>
+        </a>
+        <a href="info.html" class="cartao cartao--atalho">
+          <svg class="cartao__icone" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="12" y1="16" x2="12" y2="12"/>
+            <line x1="12" y1="8" x2="12.01" y2="8"/>
+          </svg>
+          <h4 class="cartao__titulo">Informações</h4>
+          <p class="cartao__descricao">Horários dos cultos, agenda semanal, pastores e contactos.</p>
+          <span class="cartao__link">Ver informações →</span>
         </a>
       </div>
     </section>
@@ -103,7 +104,8 @@
   <div id="rodape-site"></div>
 
   <!-- JS -->
-  <script src="js/layout.js"></script>
+   <script src="js/layout.js"></script>
   <script src="js/carrossel.js"></script>
+  <script type="module" src="js/index.js"></script>
 </body>
 </html>

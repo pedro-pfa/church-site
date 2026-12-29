@@ -4,16 +4,25 @@
 
 /* --- Carrossel Bíblico --- */
 .carrossel-biblico {
-  background: linear-gradient(135deg, var(--verde-escuro), var(--verde-primario));
-  color: var(--branco);
-  padding: 3rem 1.5rem;
-  text-align: center;
   position: relative;
+  color: var(--branco);
+  padding: 4rem 1.5rem;
+  text-align: center;
   overflow: hidden;
   border-bottom: 4px solid var(--dourado);
+
+  /* Imagem de fundo + camada verde para contraste */
+  background-image:
+    linear-gradient(135deg, rgba(10, 63, 41, 0.85), rgba(15, 90, 58, 0.78)),
+    url("../imagens/biblia.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
 }
 
 .carrossel-biblico__container {
+  position: relative;
+  z-index: 1; /* texto sempre por cima do overlay */
   max-width: 800px;
   margin: 0 auto;
   min-height: 130px;
@@ -31,6 +40,7 @@
   opacity: 0;
   transform: translateY(8px);
   transition: opacity 0.45s ease, transform 0.45s ease;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
 }
 
 .carrossel-biblico__texto.visivel {
@@ -46,6 +56,7 @@
   letter-spacing: 0.08em;
   opacity: 0;
   transition: opacity 0.45s ease 0.15s;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
 }
 
 .carrossel-biblico__referencia.visivel {
@@ -932,4 +943,54 @@
 .erro-404__texto {
   color: var(--texto-secundario);
   margin-bottom: 1.5rem;
+}
+
+/* =========================================================
+   Destaques Atuais (Boletim + Slides no Início)
+   ========================================================= */
+
+.destaques-atuais {
+  margin-bottom: 2rem;
+}
+
+.destaques-grid {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 768px) {
+  .destaques-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.destaque--verde {
+  background: linear-gradient(135deg, var(--verde-primario), var(--verde-escuro));
+}
+
+.destaque__titulo {
+  font-family: var(--fonte-titulo);
+  font-size: 1.15rem;
+  margin-bottom: 0.35rem;
+}
+
+.destaque__meta {
+  font-size: 0.9rem;
+  color: rgba(255,255,255,0.85);
+  margin-bottom: 1rem;
+}
+
+.cartao__link {
+  display: inline-block;
+  margin-top: 0.85rem;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--verde-primario);
+  transition: var(--transicao);
+}
+
+.cartao--atalho:hover .cartao__link {
+  color: var(--dourado);
+  transform: translateX(3px);
 }
