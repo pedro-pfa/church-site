@@ -7,31 +7,26 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 :root {
-  /* Paleta baseada no site oficial (tibl.ao) */
   --verde-primario: #0F5A3A;
   --verde-escuro: #0A3F29;
   --verde-claro: #E8F3EE;
-  --vermelho: #B50521; /* Mais sóbrio que o #E1062B para uso institucional */
+  --vermelho: #B50521;
   --vermelho-hover: #8E041A;
   --dourado: #C5A059;
-  
-  /* Neutros */
+
   --fundo: #F9FAFB;
   --branco: #FFFFFF;
   --texto-principal: #1E293B;
   --texto-secundario: #475569;
   --borda: #E2E8F0;
-  
-  /* Tipografia */
+
   --fonte-titulo: 'Merriweather', Georgia, serif;
   --fonte-corpo: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  
-  /* Sombras e Transições */
+
   --sombra-suave: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
   --sombra-card: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -2px rgba(0, 0, 0, 0.04);
   --transicao: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-  
-  /* Layout */
+
   --max-largura: 1120px;
   --raio-borda: 12px;
 }
@@ -42,6 +37,22 @@ body {
   color: var(--texto-principal);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+#cabecalho-site,
+.carrossel-biblico {
+  flex-shrink: 0;
+}
+
+main.conteudo {
+  flex: 1;
+}
+
+#rodape-site {
+  margin-top: auto;
 }
 
 /* 2. Cabeçalho Institucional */
@@ -63,6 +74,7 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
+  position: relative;
 }
 
 .cabecalho__marca {
@@ -84,16 +96,18 @@ body {
 
 .cabecalho__titulo {
   font-family: var(--fonte-titulo);
-  font-size: 1.25rem;
+  font-size: 1.15rem;
   font-weight: 700;
   letter-spacing: -0.02em;
+  margin: 0;
 }
 
 .cabecalho__subtitulo {
-  font-size: 0.85rem;
+  font-size: 0.8rem;
   color: rgba(255,255,255,0.8);
   text-transform: uppercase;
   letter-spacing: 0.05em;
+  margin: 0;
 }
 
 /* 3. Navegação Principal */
@@ -113,62 +127,57 @@ body {
   transition: var(--transicao);
 }
 
-.navegacao__link:hover, .navegacao__link.ativo {
+.navegacao__link:hover,
+.navegacao__link.ativo {
   background-color: rgba(255,255,255,0.15);
   color: var(--branco);
 }
 
-/* 4. Carrossel de Versículos (Hero) */
-.carrossel-biblico {
-  background: linear-gradient(135deg, var(--verde-escuro), var(--verde-primario));
-  color: var(--branco);
-  padding: 3rem 1.5rem;
-  text-align: center;
-  position: relative;
-  overflow: hidden;
-  border-bottom: 4px solid var(--dourado);
+.navegacao__link--entrar {
+  background-color: var(--dourado);
+  color: var(--verde-escuro);
+  font-weight: 700;
 }
 
-.carrossel-biblico__container {
-  max-width: 800px;
-  margin: 0 auto;
-  min-height: 120px;
-  display: flex;
+.navegacao__link--entrar:hover {
+  background-color: #B8934A;
+  color: var(--verde-escuro);
+}
+
+/* Botão hambúrguer (oculto em desktop) */
+.navegacao__toggle {
+  display: none;
   flex-direction: column;
   justify-content: center;
+  gap: 5px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0.5rem;
 }
 
-.carrossel-biblico__texto {
-  font-family: var(--fonte-titulo);
-  font-size: clamp(1.25rem, 3vw, 1.75rem);
-  font-style: italic;
-  line-height: 1.4;
-  margin-bottom: 1rem;
+.navegacao__toggle span {
+  display: block;
+  width: 26px;
+  height: 3px;
+  background-color: var(--branco);
+  border-radius: 3px;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.navegacao__toggle--ativo span:nth-child(1) {
+  transform: translateY(8px) rotate(45deg);
+}
+
+.navegacao__toggle--ativo span:nth-child(2) {
   opacity: 0;
-  transform: translateY(10px);
-  transition: opacity 0.6s ease, transform 0.6s ease;
 }
 
-.carrossel-biblico__texto.visivel {
-  opacity: 1;
-  transform: translateY(0);
+.navegacao__toggle--ativo span:nth-child(3) {
+  transform: translateY(-8px) rotate(-45deg);
 }
 
-.carrossel-biblico__referencia {
-  font-size: 0.95rem;
-  color: var(--dourado);
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  opacity: 0;
-  transition: opacity 0.6s ease 0.2s;
-}
-
-.carrossel-biblico__referencia.visivel {
-  opacity: 1;
-}
-
-/* 5. Layout Principal e Componentes */
+/* 4. Layout Principal */
 .conteudo {
   max-width: var(--max-largura);
   margin: 0 auto;
@@ -195,7 +204,7 @@ body {
   margin-bottom: 1.5rem;
 }
 
-/* 6. Cartões e Botões */
+/* 5. Cartões e Botões (base) */
 .grade-cartoes {
   display: grid;
   gap: 1.25rem;
@@ -239,18 +248,50 @@ body {
   box-shadow: 0 6px 16px rgba(181, 5, 33, 0.3);
 }
 
-/* 7. Responsividade */
-@media (max-width: 768px) {
+/* 6. Responsividade do Cabeçalho */
+@media (max-width: 860px) {
   .cabecalho__conteudo {
-    flex-direction: column;
-    text-align: center;
+    flex-wrap: wrap;
   }
+
+  .navegacao__toggle {
+    display: flex;
+    margin-left: auto;
+  }
+
   .navegacao {
-    justify-content: center;
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 1rem 0 0.5rem;
+    border-top: 1px solid rgba(255,255,255,0.15);
+    margin-top: 0.5rem;
+  }
+
+  .navegacao--aberta {
+    display: flex;
+  }
+
+  .navegacao__link {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    font-size: 1rem;
+  }
+
+  .navegacao__link--entrar {
+    text-align: center;
+    margin-top: 0.5rem;
   }
 }
 
-/* 8. Rodapé Institucional */
+@media (min-width: 861px) {
+  .navegacao {
+    display: flex;
+  }
+}
+
+/* 7. Rodapé Institucional */
 .rodape {
   background-color: var(--verde-escuro);
   color: rgba(255, 255, 255, 0.85);
@@ -275,84 +316,4 @@ body {
   font-style: italic;
   font-size: 0.95rem;
   color: var(--dourado);
-}
-
-/* 9. Hero e Acesso Rápido */
-.hero {
-  background: var(--branco);
-  border: 1px solid var(--borda);
-  border-radius: var(--raio-borda);
-  padding: 2rem;
-  box-shadow: var(--sombra-suave);
-  margin-top: 1.5rem;
-}
-
-.hero__grid {
-  display: grid;
-  gap: 2rem;
-  align-items: center;
-}
-
-@media (min-width: 768px) {
-  .hero__grid {
-    grid-template-columns: 1.2fr 0.8fr;
-  }
-}
-
-.hero__acoes {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem;
-  margin-top: 1.5rem;
-}
-
-.hero__qr-card {
-  text-align: center;
-  background: var(--fundo);
-}
-
-.hero__qr-titulo {
-  font-family: var(--fonte-titulo);
-  font-weight: 700;
-  color: var(--verde-escuro);
-  margin-bottom: 1rem;
-}
-
-.hero__qr-grid {
-  display: flex;
-  justify-content: center;
-  gap: 1.5rem;
-  flex-wrap: wrap;
-}
-
-.hero__qr-img {
-  border: 1px solid var(--borda);
-  border-radius: 8px;
-  background: var(--branco);
-  padding: 4px;
-}
-
-.hero__qr-label {
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--texto-secundario);
-  margin-top: 0.4rem;
-}
-body {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-}
-
-#cabecalho-site,
-.carrossel-biblico {
-  flex-shrink: 0;
-}
-
-main.conteudo {
-  flex: 1;
-}
-
-#rodape-site {
-  margin-top: auto;
 }

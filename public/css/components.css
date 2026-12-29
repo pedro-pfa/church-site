@@ -390,3 +390,148 @@
   stroke-linecap: round;
   stroke-linejoin: round;
 }
+
+/* =========================================================
+   Painel de Administração
+   ========================================================= */
+
+/* =========================================================
+   Painel de Administração (v2 — Institucional)
+   ========================================================= */
+
+.admin-container {
+  max-width: 720px;
+  margin: 2.5rem auto;
+}
+
+.admin-card {
+  background: var(--branco);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-borda);
+  padding: 2rem;
+  box-shadow: var(--sombra-card);
+}
+
+.admin-cabecalho {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid var(--verde-claro);
+}
+
+.admin-titulo {
+  font-family: var(--fonte-titulo);
+  color: var(--verde-escuro);
+  margin: 0 0 0.25rem 0;
+}
+
+.admin-subtitulo-texto {
+  color: var(--texto-secundario);
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+.admin-status {
+  padding: 0.85rem 1rem;
+  border-radius: 8px;
+  margin-bottom: 1.25rem;
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+.admin-status--erro {
+  background: #FEE2E2;
+  color: #991B1B;
+  border-left: 4px solid #991B1B;
+}
+
+.admin-status--ok {
+  background: var(--verde-claro);
+  color: var(--verde-escuro);
+  border-left: 4px solid var(--verde-primario);
+}
+
+.admin-oculto {
+  display: none;
+}
+
+.admin-botao-secundario {
+  background: var(--fundo);
+  color: var(--texto-principal);
+  border: 1px solid var(--borda);
+  padding: 0.6rem 1.1rem;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: var(--transicao);
+  white-space: nowrap;
+}
+
+.admin-botao-secundario:hover {
+  background: var(--borda);
+}
+
+.admin-bloco {
+  background: var(--fundo);
+  border: 1px solid var(--borda);
+  border-radius: 10px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.admin-bloco__titulo {
+  font-family: var(--fonte-titulo);
+  color: var(--verde-escuro);
+  font-size: 1.1rem;
+  margin: 0 0 1.25rem 0;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--borda);
+}
+
+.admin-form {
+  display: grid;
+  gap: 1rem;
+}
+
+/* Campo de ficheiro estilizado */
+.campo__ficheiro {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  border: 1px dashed var(--borda);
+  border-radius: 8px;
+  padding: 0.6rem 0.85rem;
+  background: var(--branco);
+  transition: var(--transicao);
+}
+
+.campo__ficheiro:hover {
+  border-color: var(--verde-primario);
+  background: var(--verde-claro);
+}
+
+.campo__ficheiro-input {
+  font-size: 0.9rem;
+  max-width: 100%;
+}
+
+.campo__ficheiro-texto {
+  font-size: 0.85rem;
+  color: var(--texto-secundario);
+  font-style: italic;
+}
+
+.navegacao__link--entrar {
+  background-color: var(--dourado);
+  color: var(--verde-escuro);
+  font-weight: 700;
+}
+
+.navegacao__link--entrar:hover {
+  background-color: #B8934A;
+  color: var(--verde-escuro);
+}

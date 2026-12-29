@@ -1,11 +1,8 @@
 // public/js/layout.js
-// Injeta o cabeçalho e o rodapé institucional em todas as páginas
-
 document.addEventListener("DOMContentLoaded", () => {
   const cabecalhoContainer = document.getElementById("cabecalho-site");
   const rodapeContainer = document.getElementById("rodape-site");
 
-  // Descobrir a página atual para ativar o link certo no menu
   const caminho = window.location.pathname;
   const paginaAtual = caminho.split("/").pop() || "index.html";
 
@@ -14,13 +11,15 @@ document.addEventListener("DOMContentLoaded", () => {
     { href: "bulletins.html", texto: "Boletins" },
     { href: "slides.html", texto: "Slides" },
     { href: "testemunhos.html", texto: "Testemunhos & Oração" },
-    { href: "info.html", texto: "Informações" }
+    { href: "info.html", texto: "Informações" },
+    { href: "admin.html", texto: "Entrar" }
   ];
 
   const linksHtml = linksNavegacao
     .map(link => {
       const ativo = paginaAtual === link.href ? "ativo" : "";
-      return `<a href="${link.href}" class="navegacao__link ${ativo}">${link.texto}</a>`;
+      const especial = link.href === "admin.html" ? "navegacao__link--entrar" : "";
+      return `<a href="${link.href}" class="navegacao__link ${ativo} ${especial}">${link.texto}</a>`;
     })
     .join("");
 
@@ -35,12 +34,31 @@ document.addEventListener("DOMContentLoaded", () => {
               <p class="cabecalho__subtitulo">Central de Materiais de Pregação</p>
             </div>
           </a>
-          <nav class="navegacao" aria-label="Navegação principal">
+
+          <button class="navegacao__toggle" id="menu-toggle" aria-label="Abrir menu" aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+
+          <nav class="navegacao" id="menu-principal" aria-label="Navegação principal">
             ${linksHtml}
           </nav>
         </div>
       </header>
     `;
+
+    // Lógica do menu hambúrguer
+    const toggle = document.getElementById("menu-toggle");
+    const menu = document.getElementById("menu-principal");
+
+    if (toggle && menu) {
+      toggle.addEventListener("click", () => {
+        const aberto = menu.classList.toggle("navegacao--aberta");
+        toggle.classList.toggle("navegacao__toggle--ativo", aberto);
+        toggle.setAttribute("aria-expanded", aberto ? "true" : "false");
+      });
+    }
   }
 
   if (rodapeContainer) {
