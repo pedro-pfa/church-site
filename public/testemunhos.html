@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Testemunhos & Oração — TIBL</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/components.css" />
+</head>
+<body>
+
+  <div id="cabecalho-site"></div>
+
+  <main class="conteudo">
+    <div class="feed-cabecalho">
+      <div>
+        <h2 class="secao-titulo">Testemunhos & Pedidos de Oração</h2>
+        <p class="secao-subtitulo">Partilhe o que Deus tem feito ou peça oração à comunidade.</p>
+      </div>
+      <a href="publicar.html" class="botao-primario">
+        <svg class="icone" viewBox="0 0 24 24" aria-hidden="true">
+          <line x1="12" y1="5" x2="12" y2="19"/>
+          <line x1="5" y1="12" x2="19" y2="12"/>
+        </svg>
+        Partilhar Testemunho ou Pedido de Oração
+      </a>
+    </div>
+
+    <!-- Filtros -->
+    <div class="feed-filtros" role="tablist" aria-label="Filtrar publicações">
+      <button class="feed-filtro feed-filtro--ativo" data-filtro="todos" role="tab" aria-selected="true">Todos</button>
+      <button class="feed-filtro" data-filtro="testemunho" role="tab" aria-selected="false">Testemunhos</button>
+      <button class="feed-filtro" data-filtro="oracao" role="tab" aria-selected="false">Pedidos de Oração</button>
+    </div>
+
+    <!-- Lista do feed -->
+    <section id="feed-lista" class="feed-lista" aria-live="polite">
+      <p class="secao-subtitulo">A carregar publicações...</p>
+    </section>
+  </main>
+
+  <div id="rodape-site"></div>
+
+  <script src="js/layout.js"></script>
+  <script type="module" src="js/testemunhos.js"></script>
+</body>
+</html>

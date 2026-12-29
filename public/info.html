@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Informações — TIBL</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/components.css" />
+</head>
+<body>
+
+  <div id="cabecalho-site"></div>
+
+    <main class="conteudo">
+    <!-- Hero da página -->
+    <section class="info-hero">
+      <h2 class="info-hero__titulo">Informações</h2>
+      <p class="info-hero__texto">Liderança pastoral, horários e contactos da Terceira Igreja Batista de Luanda.</p>
+    </section>
+
+    <!-- Liderança Pastoral (primeiro) -->
+    <section class="info-secao">
+      <h3 class="info-titulo">Liderança Pastoral</h3>
+      <div class="pastores-grid">
+        <article class="pastor-card">
+          <div class="pastor-card__foto-wrapper">
+            <img src="imagens/pastor1.png" alt="Pr. João Manuel F. Chitende" class="pastor-card__foto" />
+          </div>
+          <h4 class="pastor-card__nome">Pr. João Manuel F. Chitende</h4>
+          <p class="pastor-card__cargo">Pastor Presidente</p>
+        </article>
+        <article class="pastor-card">
+          <div class="pastor-card__foto-wrapper">
+            <img src="imagens/pastor2.png" alt="Pr. André B. Agostinho" class="pastor-card__foto" />
+          </div>
+          <h4 class="pastor-card__nome">Pr. André B. Agostinho</h4>
+          <p class="pastor-card__cargo">Pastor Vice-Presidente</p>
+        </article>
+        <article class="pastor-card">
+          <div class="pastor-card__foto-wrapper">
+            <img src="imagens/pastor3.png" alt="Pr. Franque Ndala" class="pastor-card__foto" />
+          </div>
+          <h4 class="pastor-card__nome">Pr. Franque Ndala</h4>
+          <p class="pastor-card__cargo">Pastor</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Destaque do Culto de Domingo -->
+    <section class="info-destaque">
+      <div class="info-destaque__bloco">
+        <span class="info-destaque__etiqueta">Culto de Domingo</span>
+        <h3 class="info-destaque__titulo">Quatro encontros semanais</h3>
+        <ul class="info-destaque__lista">
+          <li><strong>08h00 – 09h25</strong> · Culto Internacional (Inglês)</li>
+          <li><strong>09h00 – 10h25</strong> · Escola Bíblica Dominical (EBD)</li>
+          <li><strong>10h00 – 12h30</strong> · 1º Culto em Português</li>
+          <li><strong>14h00 – 15h30</strong> · 2º Culto em Português</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Agenda Semanal -->
+    <section class="info-secao">
+      <h3 class="info-titulo">Agenda Semanal</h3>
+      <div class="info-agenda">
+        <div class="info-dia">
+          <span class="info-dia__dia">Segunda</span>
+          <p class="info-dia__hora">18h00 – 19h30</p>
+          <p class="info-dia__evento">União Masculina</p>
+        </div>
+        <div class="info-dia">
+          <span class="info-dia__dia">Terça</span>
+          <p class="info-dia__hora">18h00 – 19h30</p>
+          <p class="info-dia__evento">Moças</p>
+        </div>
+        <div class="info-dia">
+          <span class="info-dia__dia">Quarta</span>
+          <p class="info-dia__hora">06h00 – 07h30 · Senhoras<br />18h00 – 19h30 · Oração</p>
+        </div>
+        <div class="info-dia">
+          <span class="info-dia__dia">Quinta</span>
+          <p class="info-dia__hora">18h00 – 19h30</p>
+          <p class="info-dia__evento">GAm</p>
+        </div>
+        <div class="info-dia">
+          <span class="info-dia__dia">Sexta</span>
+          <p class="info-dia__hora">18h00 – 19h30</p>
+          <p class="info-dia__evento">Estudo Bíblico</p>
+        </div>
+        <div class="info-dia">
+          <span class="info-dia__dia">Sábado</span>
+          <p class="info-dia__hora">Todo o dia</p>
+          <p class="info-dia__evento">Ensaios dos corais</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contactos e Localização -->
+    <section class="info-secao">
+      <h3 class="info-titulo">Contactos e Localização</h3>
+      <div class="info-contactos-grid">
+        <div class="info-contacto-card">
+          <svg class="info-contacto-card__icone" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+            <circle cx="12" cy="10" r="3"/>
+          </svg>
+          <h4 class="info-contacto-card__titulo">Endereço</h4>
+          <p class="info-contacto-card__texto">Largo Che Guevara, Luanda</p>
+        </div>
+        <div class="info-contacto-card">
+          <svg class="info-contacto-card__icone" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+          </svg>
+          <h4 class="info-contacto-card__titulo">Telefone</h4>
+          <p class="info-contacto-card__texto">924 265 968</p>
+        </div>
+        <div class="info-contacto-card">
+          <svg class="info-contacto-card__icone" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+            <polyline points="22,6 12,13 2,6"/>
+          </svg>
+          <h4 class="info-contacto-card__titulo">Email</h4>
+          <p class="info-contacto-card__texto"><a href="mailto:info@tibl.ao">info@tibl.ao</a></p>
+        </div>
+        <div class="info-contacto-card">
+          <svg class="info-contacto-card__icone" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="2" y1="12" x2="22" y2="12"/>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+          </svg>
+          <h4 class="info-contacto-card__titulo">Site oficial</h4>
+          <p class="info-contacto-card__texto"><a href="https://tibl.ao" target="_blank" rel="noopener">tibl.ao</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div id="rodape-site"></div>
+
+  <script src="js/layout.js"></script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Publicar — TIBL</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/components.css" />
+</head>
+<body>
+
+  <div id="cabecalho-site"></div>
+
+  <main class="conteudo">
+    <div class="feed-form-container">
+      <div class="feed-form-card">
+               <h2 class="secao-titulo">Partilhar Testemunho ou Pedido de Oração</h2>
+        <p class="secao-subtitulo">Preencha o formulário abaixo para partilhar com a comunidade.</p>
+        <form id="form-publicacao" class="feed-form">
+          <div class="campo">
+            <label class="campo__label" for="tipo">Tipo de publicação</label>
+            <select class="campo__select" id="tipo" required>
+              <option value="testemunho">Testemunho</option>
+              <option value="oracao">Pedido de Oração</option>
+            </select>
+          </div>
+
+          <div class="campo">
+            <label class="campo__label" for="nome">Nome (opcional — deixe em branco para publicar como Anónimo)</label>
+            <input class="campo__input" type="text" id="nome" maxlength="60" placeholder="Ex: Irmão João" />
+          </div>
+
+          <div class="campo">
+            <label class="campo__label" for="texto">Mensagem</label>
+            <textarea class="campo__textarea" id="texto" rows="5" maxlength="1000" required placeholder="Escreva aqui o seu testemunho ou pedido de oração..."></textarea>
+            <p class="admin-ajuda"><span id="contador">0</span>/1000 caracteres</p>
+          </div>
+
+          <div class="feed-form-acoes">
+            <button type="submit" class="botao-primario">Publicar</button>
+            <a href="testemunhos.html" class="admin-botao-secundario">Voltar ao feed</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <div id="rodape-site"></div>
+
+  <script src="js/layout.js"></script>
+  <script type="module" src="js/publicar.js"></script>
+</body>
+</html>
